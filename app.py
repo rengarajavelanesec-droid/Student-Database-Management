@@ -3,13 +3,14 @@ from flask import Flask, render_template, request, redirect, url_for, session, R
 from functools import wraps
 import sqlite3
 import csv
+import os
 from io import StringIO
 
 app = Flask(__name__)
-app.secret_key = "student_management_secret_2026"
+app.secret_key = os.environ.get("SECRET_KEY")
 
-ADMIN_USERNAME = "admin"
-ADMIN_PASSWORD = "Admin@123"
+ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
 
 
 def login_required(function):
